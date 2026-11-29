@@ -2,3 +2,4 @@
 - [[BDA_TD2.pdf|TD2]]
 - [[BDA_TD2_SOL|TD2 SOL]]
 - [[BDA_TD3.pdf|TD3]]
+- [[BDA_TD4.pdf|TD4]]

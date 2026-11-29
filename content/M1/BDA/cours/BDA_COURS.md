@@ -1,3 +1,4 @@
 - [[BDA_COURS_1.pdf|chapitre1 ]]
 - [[BDA_COURS_2.pdf|chapitre2]]
 - [[BDA_COURS_3.pdf|chapitre3]]
+- [[BDA_COURS_4.pdf|chapitre4]]

@@ -7,10 +7,13 @@
 - [[ML_TP_3_SOL|TP3 SOL]]
 - [[ML_TP_4.pdf|TP4]]
 - [[ML_TP_5.pdf|TP5]]
+- [[ML_TP_6.pdf|TP6]]
 ## DATASETS
 
 - [[ML_etudiants.csv]] (TP1)
 - [[logements.csv]] (TP2)
 - [[dataset_credit_TP3.csv]] (TP3)
 - [[dataset_spam_tp4.csv]] (TP4)
+- [[urls_phishing.csv]] (TP5)
+- [[hotes_reseau.csv]] (TP6)
 

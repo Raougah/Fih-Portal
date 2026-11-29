@@ -5,3 +5,5 @@
 - [[AAC_CHAPITRE4|Chapitre 4]]
 - [[AAC_CHAPITRE5|Chapitre 5]]
 - [[AAC_CHAPITRE6|Chapitre 6]]
+- [[AAC_CHAPITRE7|Chapitre 7]]
+- [[AAC_CHAPITRE8|Chapitre 8]]
