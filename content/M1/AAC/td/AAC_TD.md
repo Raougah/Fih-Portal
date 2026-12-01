@@ -8,3 +8,5 @@
 - [[AAC_TD3_SOL.pdf|TD3 SOL]]
 - [[AAC_TD4.pdf|TD4]]
 - [[AAC_TD4_SOL.pdf|TD4 SOL]]
+- [[AAC_TD5.pdf|TD5]]
+- [[AAC_TD6.pdf|TD6]]
