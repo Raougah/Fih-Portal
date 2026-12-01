@@ -227,7 +227,7 @@ Le temps entre 2 requêtes en période d'examens suit Exp(λ=5 req/s)
 - Taille fichier : moyenne 2MB
 - σ=1.5MB -> Log-Normale
 - Inter-arrivée : Exp(5)
-    
+
 **Questions :**
 
 1. Génère 5000 tailles de fichiers avec stats.lognorm.rvs(s=0.8, scale=2).

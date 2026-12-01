@@ -5,3 +5,5 @@
 ## Chapitre 2
 
 - [[Passer des cardinalités Merise aux relationship en ODL]]
+
+- [[syntax_oracle_khra]]
