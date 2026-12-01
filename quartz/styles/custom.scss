@@ -1,3 +1,202 @@
-@use "./variables.scss" as *;
+// ==========================================================================
+// Merry Christmas for Quartz
+// Ported from the "Merry Christmas" Obsidian theme (Mack Chirinos, MIT).
+// Fonts are set in quartz.config.ts / quartz.config.yaml (Cinzel + EB Garamond).
+// Put this in quartz/styles/custom.scss
+// ==========================================================================
 
-// put your custom CSS here!
+// ---- Palette -------------------------------------------------------------
+:root {
+  --mc-canvas: #EFE6D4;
+  --mc-line: #DCCFB6;
+  --mc-text: #2B211C;
+  --mc-muted: #6B5D50;
+  --mc-faint: #8A7C6C;
+  --mc-berry: #A3233A;
+  --mc-link: #A3233A;
+  --mc-gold: #846020;
+  --mc-holly: #2F6146;
+  --mc-snow: #9FB3C4;
+  --mc-code-bg: #F3EBDC;
+  --mc-star: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZD0iTTMyIDMgTDM0LjkgMjUuMSBMNDQuNyAxOS4zIEwzOC45IDI5LjEgTDYxIDMyIEwzOC45IDM0LjkgTDQ0LjcgNDQuNyBMMzQuOSAzOC45IEwzMiA2MSBMMjkuMSAzOC45IEwxOS4zIDQ0LjcgTDI1LjEgMzQuOSBMMyAzMiBMMjUuMSAyOS4xIEwxOS4zIDE5LjMgTDI5LjEgMjUuMSBaIE0zMiAyOCBMMjggMzIgTDMyIDM2IEwzNiAzMiBaIiBmaWxsPSIjODQ2MDIwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPC9zdmc+Cg==");
+  --mc-emblem: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgNDgiPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iMzQuNSIgcj0iMi42IiBmaWxsPSIjQTMyMzNBIi8+Cjwvc3ZnPgo="), url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgNDgiPgogIDxwYXRoIGQ9Ik03NiAxOSBDNjggMTcgNTYgMTMgNDYgNSBNNzIgMTggQzcwIDEzIDcxIDggNzQgNCBNNjQgMTYgQzYxIDEwIDYxIDYgNjMgMyBNNTUgMTIgQzUzIDggNTMgNCA1NSAyIE02MCAxNCBDNTQgMTcgNDggMTcgNDMgMTQgTTg0IDE5IEM5MiAxNyAxMDQgMTMgMTE0IDUgTTg4IDE4IEM5MCAxMyA4OSA4IDg2IDQgTTk2IDE2IEM5OSAxMCA5OSA2IDk3IDMgTTEwNSAxMiBDMTA3IDggMTA3IDQgMTA1IDIgTTEwMCAxNCBDMTA2IDE3IDExMiAxNyAxMTcgMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg0NjAyMCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04MCAxNyBMODUgMTkgTDk0IDE4IEw5MiAyMiBMODYgMjMgTDg0IDMxIEw4MS41IDMzLjUgTDc4LjUgMzMuNSBMNzYgMzEgTDc0IDIzIEw2OCAyMiBMNjYgMTggTDc1IDE5IFogTTc2IDM2IEw4MCAzOC41IEw4NCAzNiBMODAgNDQgWiIgZmlsbD0iIzg0NjAyMCIvPgogIDxwYXRoIGQ9Ik02MiAyNy4xIEwzNCAyNy4yIEwzNCAyOC44IEw2MiAyOC45IFogTTM0IDI4IEwyOSAyNC41IEwyNCAyOCBMMjkgMzEuNSBaIE0yNCAyNy4yIEw0IDI4IEwyNCAyOC44IFogTTk4IDI3LjEgTDEyNiAyNy4yIEwxMjYgMjguOCBMOTggMjguOSBaIE0xMjYgMjggTDEzMSAyNC41IEwxMzYgMjggTDEzMSAzMS41IFogTTEzNiAyNy4yIEwxNTYgMjggTDEzNiAyOC44IFoiIGZpbGw9IiM4NDYwMjAiLz4KPC9zdmc+Cg==");
+  --mc-snow-opacity: 0.6;
+
+  // Quartz variables
+  --light: #FBF6EC;
+  --lightgray: #DCCFB6;
+  --gray: #8A7C6C;
+  --darkgray: #2B211C;
+  --dark: #2B211C;
+  --secondary: #A3233A;
+  --tertiary: #846020;
+  --highlight: rgba(132, 96, 32, 0.12);
+  --textHighlight: rgba(132, 96, 32, 0.32);
+
+}
+
+:root[saved-theme="dark"] {
+  --mc-canvas: #0E1814;
+  --mc-line: #26372E;
+  --mc-text: #EFE6D3;
+  --mc-muted: #A99F8A;
+  --mc-faint: #7F7966;
+  --mc-berry: #C0394B;
+  --mc-link: #E07A6A;
+  --mc-gold: #D9B46C;
+  --mc-holly: #6FA57E;
+  --mc-snow: #F5F1E8;
+  --mc-code-bg: #0F1A15;
+  --mc-star: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZD0iTTMyIDMgTDM0LjkgMjUuMSBMNDQuNyAxOS4zIEwzOC45IDI5LjEgTDYxIDMyIEwzOC45IDM0LjkgTDQ0LjcgNDQuNyBMMzQuOSAzOC45IEwzMiA2MSBMMjkuMSAzOC45IEwxOS4zIDQ0LjcgTDI1LjEgMzQuOSBMMyAzMiBMMjUuMSAyOS4xIEwxOS4zIDE5LjMgTDI5LjEgMjUuMSBaIE0zMiAyOCBMMjggMzIgTDMyIDM2IEwzNiAzMiBaIiBmaWxsPSIjRDlCNDZDIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPC9zdmc+Cg==");
+  --mc-emblem: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgNDgiPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iMzQuNSIgcj0iMi42IiBmaWxsPSIjQzAzOTRCIi8+Cjwvc3ZnPgo="), url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgNDgiPgogIDxwYXRoIGQ9Ik03NiAxOSBDNjggMTcgNTYgMTMgNDYgNSBNNzIgMTggQzcwIDEzIDcxIDggNzQgNCBNNjQgMTYgQzYxIDEwIDYxIDYgNjMgMyBNNTUgMTIgQzUzIDggNTMgNCA1NSAyIE02MCAxNCBDNTQgMTcgNDggMTcgNDMgMTQgTTg0IDE5IEM5MiAxNyAxMDQgMTMgMTE0IDUgTTg4IDE4IEM5MCAxMyA4OSA4IDg2IDQgTTk2IDE2IEM5OSAxMCA5OSA2IDk3IDMgTTEwNSAxMiBDMTA3IDggMTA3IDQgMTA1IDIgTTEwMCAxNCBDMTA2IDE3IDExMiAxNyAxMTcgMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Q5QjQ2QyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04MCAxNyBMODUgMTkgTDk0IDE4IEw5MiAyMiBMODYgMjMgTDg0IDMxIEw4MS41IDMzLjUgTDc4LjUgMzMuNSBMNzYgMzEgTDc0IDIzIEw2OCAyMiBMNjYgMTggTDc1IDE5IFogTTc2IDM2IEw4MCAzOC41IEw4NCAzNiBMODAgNDQgWiIgZmlsbD0iI0Q5QjQ2QyIvPgogIDxwYXRoIGQ9Ik02MiAyNy4xIEwzNCAyNy4yIEwzNCAyOC44IEw2MiAyOC45IFogTTM0IDI4IEwyOSAyNC41IEwyNCAyOCBMMjkgMzEuNSBaIE0yNCAyNy4yIEw0IDI4IEwyNCAyOC44IFogTTk4IDI3LjEgTDEyNiAyNy4yIEwxMjYgMjguOCBMOTggMjguOSBaIE0xMjYgMjggTDEzMSAyNC41IEwxMzYgMjggTDEzMSAzMS41IFogTTEzNiAyNy4yIEwxNTYgMjggTDEzNiAyOC44IFoiIGZpbGw9IiNEOUI0NkMiLz4KPC9zdmc+Cg==");
+
+  --light: #14211B;
+  --lightgray: #26372E;
+  --gray: #7F7966;
+  --darkgray: #EFE6D3;
+  --dark: #EFE6D3;
+  --secondary: #E07A6A;
+  --tertiary: #D9B46C;
+  --highlight: rgba(217, 180, 108, 0.12);
+  --textHighlight: rgba(217, 180, 108, 0.32);
+}
+
+body {
+  background: var(--light);
+  color: var(--darkgray);
+  letter-spacing: 0.012em;
+  font-variant-numeric: lining-nums;
+}
+
+// ---- Page title with reindeer emblem ---------------------------------------
+.article-title {
+  color: var(--mc-gold);
+  text-align: center;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  padding-bottom: 4rem;
+  background-image: var(--mc-emblem);
+  background-position: center bottom 0.4rem;
+  background-size: auto 3.2rem;
+  background-repeat: no-repeat;
+}
+:root[saved-theme="dark"] .article-title {
+  text-shadow: 0 0 26px rgba(217, 180, 108, 0.25);
+}
+
+// ---- Headings ---------------------------------------------------------------
+article h1, article h2, article h3, article h4, article h5, article h6 {
+  font-family: var(--headerFont);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+article h1 {
+  color: var(--mc-gold);
+  text-align: center;
+  padding-bottom: 0.7em;
+  background-image:
+    var(--mc-star),
+    linear-gradient(90deg, transparent 8%, var(--mc-gold) 30%, var(--mc-gold) calc(50% - 1em), transparent calc(50% - 1em), transparent calc(50% + 1em), var(--mc-gold) calc(50% + 1em), var(--mc-gold) 70%, transparent 92%);
+  background-position: center bottom, center bottom 0.24em;
+  background-size: auto 0.5em, 100% 1px;
+  background-repeat: no-repeat;
+}
+article h2 {
+  color: var(--mc-gold);
+  padding-bottom: 0.2em;
+  background-image: linear-gradient(90deg, rgba(217, 180, 108, 0.7), rgba(217, 180, 108, 0.15) 45%, transparent 88%);
+  background-position: left bottom;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+article h3 { color: var(--mc-link); }
+article h3::before {
+  content: "";
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-inline-end: 0.55em;
+  vertical-align: 0.2em;
+  background: var(--mc-berry);
+  transform: rotate(45deg);
+}
+article h4 { color: var(--mc-holly); text-transform: uppercase; letter-spacing: 0.06em; }
+article h5 { color: var(--mc-muted); }
+article h6 { color: var(--mc-faint); }
+
+// ---- Dividers, quotes, tables, code, tags ----------------------------------
+article hr {
+  height: 22px;
+  border: none;
+  background-image:
+    var(--mc-star),
+    linear-gradient(90deg, transparent 4%, var(--mc-gold) 30%, var(--mc-gold) calc(50% - 22px), transparent calc(50% - 22px), transparent calc(50% + 22px), var(--mc-gold) calc(50% + 22px), var(--mc-gold) 70%, transparent 96%);
+  background-position: center;
+  background-size: 18px 18px, 100% 1px;
+  background-repeat: no-repeat;
+}
+article blockquote {
+  border-left: 2px solid var(--mc-gold);
+  background: color-mix(in srgb, var(--mc-gold) 6%, transparent);
+  font-style: italic;
+  padding: 0.4em 1em 0.4em 1.2em;
+  border-radius: 0 2px 2px 0;
+}
+article th {
+  font-family: var(--headerFont);
+  color: var(--mc-gold);
+  letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--mc-gold) 10%, transparent);
+}
+article ul > li::marker { color: var(--mc-gold); }
+code, pre { background: var(--mc-code-bg); }
+.tags > li > a, a.tag-link {
+  color: var(--mc-gold);
+  background: color-mix(in srgb, var(--mc-gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mc-gold) 35%, transparent);
+}
+a:hover { color: var(--mc-gold) !important; }
+::selection { background: color-mix(in srgb, var(--mc-berry) 30%, transparent); }
+
+// ---- Falling snow (two layers; transform-only animation) ------------------
+body::before, body::after {
+  --flake: color-mix(in srgb, var(--mc-snow) calc(var(--mc-snow-opacity) * 100%), transparent);
+  content: "";
+  position: fixed;
+  inset: calc(-1 * var(--tile)) 0 0;
+  z-index: 1;
+  pointer-events: none;
+  background-size: var(--tile) var(--tile);
+  animation: mc-snowfall var(--fall) linear infinite;
+  will-change: transform;
+}
+body::before {
+  --tile: 220px;
+  --fall: 22s;
+  background-image:
+    radial-gradient(circle at 20px 30px, var(--flake) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 92px 112px, var(--flake) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 160px 48px, var(--flake) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 202px 178px, var(--flake) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 58px 190px, var(--flake) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 132px 160px, var(--flake) 0 0.8px, transparent 1.4px);
+}
+body::after {
+  --tile: 340px;
+  --fall: 15s;
+  background-image:
+    radial-gradient(circle at 50px 80px, var(--flake) 0 2px, transparent 2.8px),
+    radial-gradient(circle at 250px 40px, var(--flake) 0 2.4px, transparent 3.2px),
+    radial-gradient(circle at 170px 230px, var(--flake) 0 1.8px, transparent 2.6px),
+    radial-gradient(circle at 300px 300px, var(--flake) 0 2.2px, transparent 3px);
+}
+@keyframes mc-snowfall {
+  to { transform: translateY(var(--tile)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { content: none; }
+}
+@media print {
+  body::before, body::after { content: none; }
+  .article-title, article h1, article h2, article hr { background: none; padding-bottom: 0; }
+}
