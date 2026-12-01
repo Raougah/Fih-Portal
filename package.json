@@ -85,6 +85,7 @@
     "@quartz-community/tag-list": "^1.0.0",
     "@quartz-community/tag-page": "^1.0.0",
     "@quartz-community/unlisted-pages": "^1.0.0",
+    "@quartz-themes/christmas": "^1.0.1",
     "@quartz-themes/core": "^2.0.0",
     "@quartz-themes/default": "^1.0.1",
     "@quartz-themes/tokyo-night": "^1.0.1",
