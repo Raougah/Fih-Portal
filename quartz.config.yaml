@@ -112,7 +112,7 @@ plugins:
   - source: "@quartz-themes/core"
     enabled: true
     options:
-      theme: vesper-golden
+      theme: christmas
       mode: both
   - source: "@quartz-community/remove-draft"
     enabled: true
