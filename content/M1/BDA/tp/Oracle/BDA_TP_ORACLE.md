@@ -5,3 +5,4 @@
 - [[BDA_TP2_ORACLE.pdf|TP 2]]
 - [[BDA_TP2_solution_ORACLE|TP2 solution]]
 - [[BDA_SCRIPT_ORACLE|script]]
+- [[BDA_TP_4_ORACLE.pdf| TP 4]]
