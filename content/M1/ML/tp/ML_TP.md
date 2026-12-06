@@ -8,6 +8,7 @@
 - [[ML_TP_4.pdf|TP4]]
 - [[ML_TP_5.pdf|TP5]]
 - [[ML_TP_6.pdf|TP6]]
+- [[ML_TP_7.pdf|TP7]]
 ## DATASETS
 
 - [[ML_etudiants.csv]] (TP1)
