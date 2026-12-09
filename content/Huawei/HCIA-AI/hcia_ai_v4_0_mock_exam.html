@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HCIA-AI V4.0 Mock Exam</title>
+  <style>
+    /* ==========================================================================
+       CLEAN ICT COMPETITION EXAM DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --header-bg: #1e293b;
+      --header-pill: #334155;
+      --header-pill-border: #475569;
+      --page-bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --option-border: #cbd5e1;
+      --option-hover: #f8fafc;
+
+      --text-dark: #0f172a;
+      --text-body: #1e293b;
+      --text-muted: #64748b;
+
+      --brand-red: #dc2626;
+      --brand-red-hover: #b91c1c;
+      --brand-blue: #2563eb;
+      --badge-blue-bg: #dbeafe;
+      --badge-blue-text: #1d4ed8;
+
+      --correct-bg: #f0fdf4;
+      --correct-border: #16a34a;
+      --correct-text: #15803d;
+
+      --wrong-bg: #fef2f2;
+      --wrong-border: #dc2626;
+      --wrong-text: #b91c1c;
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--page-bg);
+      color: var(--text-body);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       STICKY DARK SLATE HEADER
+       ========================================================================== */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--header-bg);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .course-badge {
+      background-color: var(--brand-red);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.52rem;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .exam-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .exam-subtitle {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .stat-pill {
+      background-color: var(--header-pill);
+      border: 1px solid var(--header-pill-border);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-pill.timer-warn {
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+
+    .stat-pill.timer-danger {
+      border-color: #ef4444;
+      background-color: #7f1d1d;
+      color: #fecaca;
+    }
+
+    .btn-header-submit {
+      background-color: var(--brand-red);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-header-submit:hover {
+      background-color: var(--brand-red-hover);
+    }
+
+    .btn-header-reset {
+      background-color: #ffffff;
+      color: var(--text-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-header-reset:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-header-answers {
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.46rem 0.9rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-header-answers:hover {
+      background-color: #334155;
+    }
+
+    .btn-header-answers.active {
+      background-color: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SHARED CARDS
+       ========================================================================== */
+    .main-wrapper {
+      max-width: 920px;
+      margin: 1.5rem auto 3.5rem;
+      padding: 0 1rem;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Info Banner Card with Left Red Border */
+    .info-banner {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--brand-red);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    .info-banner strong {
+      color: var(--text-dark);
+    }
+
+    .info-banner em {
+      color: var(--text-muted);
+    }
+
+    /* Filter Pill Bar */
+    .filter-bar {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-right: 0.25rem;
+    }
+
+    .filter-btn {
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.36rem 0.78rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .filter-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .filter-btn.active {
+      background-color: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    /* ==========================================================================
+       CONTINUOUS SINGLE-PAGE QUESTION CARDS
+       ========================================================================== */
+    .questions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .q-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-number-label {
+      color: var(--brand-red);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .q-type-pill {
+      background-color: var(--badge-blue-bg);
+      color: var(--badge-blue-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .q-prompt {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 1.1rem;
+      line-height: 1.55;
+    }
+
+    /* Option Rows */
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--option-border);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .option-row:hover:not(.locked) {
+      background-color: var(--option-hover);
+      border-color: #94a3b8;
+    }
+
+    .option-row.selected {
+      background-color: #eff6ff;
+      border-color: var(--brand-blue);
+    }
+
+    .option-row.correct-highlight {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-row.wrong-highlight {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-row.locked {
+      cursor: default;
+    }
+
+    .option-row input[type="radio"],
+    .option-row input[type="checkbox"] {
+      margin-top: 0.22rem;
+      accent-color: var(--brand-blue);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: inherit;
+    }
+
+    .option-text {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .option-badge-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .option-badge-tag.correct {
+      background-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-badge-tag.wrong {
+      background-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    /* Fill in the Blank Input */
+    .fib-box {
+      margin-bottom: 1.15rem;
+    }
+
+    .fib-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--option-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      outline: none;
+    }
+
+    .fib-input:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .fib-input.correct-highlight {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .fib-input.wrong-highlight {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    /* Inline Check Answer Feedback */
+    .inline-feedback {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .inline-feedback.visible {
+      display: block;
+    }
+
+    .inline-feedback.is-correct {
+      background-color: var(--correct-bg);
+      border: 1px solid #bbf7d0;
+      color: #14532d;
+    }
+
+    .inline-feedback.is-wrong {
+      background-color: var(--wrong-bg);
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+    }
+
+    .feedback-status {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .feedback-note {
+      color: var(--text-body);
+    }
+
+    /* Card Bottom Row */
+    .q-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .btn-check-answer {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-check-answer:hover:not(:disabled) {
+      background-color: #cbd5e1;
+    }
+
+    .btn-check-answer.checked {
+      background-color: #f1f5f9;
+      color: #64748b;
+    }
+
+    /* Bottom Page Submit Banner */
+    .bottom-submit-bar {
+      margin-top: 1.75rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       VIEW 2: DIRECT ANSWERS STUDY VIEW
+       ========================================================================== */
+    .search-toolbar {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .search-field {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.52rem 0.85rem;
+      border: 1px solid var(--option-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .search-field:focus {
+      border-color: var(--brand-blue);
+    }
+
+    .direct-answer-pill {
+      display: inline-block;
+      background-color: var(--correct-bg);
+      border: 1px solid #86efac;
+      color: var(--correct-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
+    }
+
+    .study-note-box {
+      background-color: #f8fafc;
+      border-left: 3px solid #64748b;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.85rem;
+      color: #334155;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* ==========================================================================
+       MODAL DIALOG (SCORE REPORT & RESET CONFIRMATION)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 1rem;
+    }
+
+    .modal-head h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      color: #334155;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .score-summary-box {
+      text-align: center;
+      background-color: #f8fafc;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin: 0.25rem 0;
+    }
+
+    .pass-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .pass-tag.passed {
+      background-color: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1px solid #86efac;
+    }
+
+    .pass-tag.failed {
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid #fecaca;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .stats-table th,
+    .stats-table td {
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--card-border);
+      text-align: left;
+    }
+
+    .stats-table th {
+      background-color: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* Inline Toast Message */
+    .toast-bar {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: #1e293b;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 680px) {
+      .exam-header {
+        padding: 0.75rem 1rem;
+      }
+      .q-card {
+        padding: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY HEADER BAR
+       ======================================================================== -->
+  <header class="exam-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-top">
+          <span class="course-badge">H12-711 V4.0</span>
+          <h1 class="exam-title">HCIA-AI V4.0 Mock Exam</h1>
+        </div>
+        <div class="exam-subtitle">Official ICT Competition / Mock Exam Bank (Questions 1&ndash;60)</div>
+      </div>
+
+      <div class="header-controls">
+        <div class="stat-pill" id="timer-pill" style="cursor: pointer;" title="Click to Pause / Resume Timer" onclick="toggleTimerPause()">Time: 60:00</div>
+        <div class="stat-pill" id="score-pill">Score: 0 / 1000 (0/60)</div>
+        <button type="button" class="btn-header-submit" onclick="submitFullExam()">Submit Exam</button>
+        <button type="button" class="btn-header-reset" onclick="openModal('reset-modal')">Reset</button>
+        <button type="button" class="btn-header-answers" id="btn-toggle-view" onclick="toggleDirectAnswersView()">Direct Answers</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA
+       ======================================================================== -->
+  <main class="main-wrapper">
+
+    <!-- ======================================================================
+         PAGE 1: CONTINUOUS SINGLE-PAGE MOCK EXAM SIMULATION
+         ====================================================================== -->
+    <section id="exam-view" class="view-panel active">
+      <div class="info-banner">
+        <strong>Exam Structure (60 Questions):</strong> Questions 1&ndash;15 are True/False, Questions 16&ndash;35 are Single-Choice, Questions 36&ndash;55 are Multiple-Choice, and Questions 56&ndash;60 are Fill in the Blank. Passing score is <strong>600 / 1000</strong>.
+        <em>Note: Check Answer can be clicked anytime on any question to verify your answer immediately.</em>
+      </div>
+
+      <!-- Filter Type Bar -->
+      <div class="filter-bar" id="exam-filter-bar">
+        <span class="filter-label">Filter Type:</span>
+        <button type="button" class="filter-btn active" data-type="all" onclick="setExamFilter('all')">All (60)</button>
+        <button type="button" class="filter-btn" data-type="tf" onclick="setExamFilter('tf')">True / False (15)</button>
+        <button type="button" class="filter-btn" data-type="single" onclick="setExamFilter('single')">Single-Choice (20)</button>
+        <button type="button" class="filter-btn" data-type="multi" onclick="setExamFilter('multi')">Multiple-Choice (20)</button>
+        <button type="button" class="filter-btn" data-type="fib" onclick="setExamFilter('fib')">Fill in Blank (5)</button>
+      </div>
+
+      <!-- All Questions Stacked Vertically -->
+      <div class="questions-stack" id="exam-questions-container"></div>
+
+      <!-- Bottom Submit Summary Bar -->
+      <div class="bottom-submit-bar">
+        <div style="font-size: 0.88rem; color: var(--text-muted);" id="bottom-progress-text">
+          Answered 0 of 60 questions.
+        </div>
+        <div style="display: flex; gap: 0.6rem;">
+          <button type="button" class="btn-header-reset" style="border: 1px solid #cbd5e1;" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">Back to Top</button>
+          <button type="button" class="btn-header-submit" onclick="submitFullExam()">Submit Exam</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: DIRECT ANSWERS & STUDY REFERENCE
+         ====================================================================== -->
+    <section id="answers-view" class="view-panel">
+      <div class="info-banner">
+        <strong>Direct Answer Key &amp; Reference Sheet (60 Questions):</strong> All 60 questions are listed below in exact exam order (1&ndash;60) with verified correct answers highlighted in green and concise technical explanations.
+      </div>
+
+      <div class="search-toolbar">
+        <input
+          type="text"
+          class="search-field"
+          id="study-search-input"
+          placeholder="Search questions, keywords, or answers (e.g., SVM, ReLU, Adam, LoRA, GPT)..."
+          oninput="renderDirectAnswers()"
+        />
+        <button type="button" class="btn-header-reset" style="border: 1px solid #cbd5e1;" onclick="exportStudySheet()">Download .txt Key</button>
+        <button type="button" class="btn-header-answers active" onclick="toggleDirectAnswersView()">Return to Exam</button>
+      </div>
+
+      <div class="filter-bar" id="study-filter-bar">
+        <span class="filter-label">Filter Type:</span>
+        <button type="button" class="filter-btn active" data-stype="all" onclick="setStudyFilter('all')">All (60)</button>
+        <button type="button" class="filter-btn" data-stype="tf" onclick="setStudyFilter('tf')">True / False (15)</button>
+        <button type="button" class="filter-btn" data-stype="single" onclick="setStudyFilter('single')">Single-Choice (20)</button>
+        <button type="button" class="filter-btn" data-stype="multi" onclick="setStudyFilter('multi')">Multiple-Choice (20)</button>
+        <button type="button" class="filter-btn" data-stype="fib" onclick="setStudyFilter('fib')">Fill in Blank (5)</button>
+      </div>
+
+      <div class="questions-stack" id="direct-answers-container"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SCORE REPORT MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="score-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>HCIA-AI V4.0 Mock Exam Result</h2>
+        <button type="button" class="modal-close" onclick="closeModal('score-modal')">&times;</button>
+      </div>
+
+      <div class="score-summary-box">
+        <span class="pass-tag" id="modal-pass-tag">PASSED</span>
+        <div class="score-big" id="modal-score-value">0 / 1000</div>
+        <div style="font-size: 0.86rem; color: var(--text-muted);" id="modal-score-sub">
+          0 out of 60 questions correct (Passing score: 600 / 1000)
+        </div>
+      </div>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Question Category</th>
+            <th>Correct</th>
+            <th>Total</th>
+            <th>Accuracy</th>
+          </tr>
+        </thead>
+        <tbody id="modal-breakdown-body"></tbody>
+      </table>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-header-reset" style="border: 1px solid #cbd5e1;" onclick="closeModal('score-modal')">Review Exam Page</button>
+        <button type="button" class="btn-header-answers" onclick="closeModal('score-modal'); openDirectAnswersView();">Open Direct Answers</button>
+        <button type="button" class="btn-header-submit" onclick="closeModal('score-modal'); resetExam();">Retake Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       RESET CONFIRMATION MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="reset-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-head">
+        <h2>Reset Exam?</h2>
+        <button type="button" class="modal-close" onclick="closeModal('reset-modal')">&times;</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-body); margin-bottom: 1.25rem;">
+        This will clear all your answers, reset the score to 0 / 1000, and restart the 60:00 countdown timer.
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn-header-reset" style="border: 1px solid #cbd5e1;" onclick="closeModal('reset-modal')">Cancel</button>
+        <button type="button" class="btn-header-submit" onclick="closeModal('reset-modal'); resetExam();">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-bar" id="toast-bar"></div>
+
+  <!-- ========================================================================
+       VERIFIED QUESTION BANK & EXAM ENGINE
+       ======================================================================== -->
+  <script>
+    const QUESTION_BANK = [
+      // ==================== TRUE / FALSE (15 Questions: 1–15) ====================
+      {
+        origNum: 1,
+        type: "tf",
+        prompt: "An AI speaker is a typical use case for speech processing.",
+        options: ["True", "False"],
+        answer: "True",
+        note: "Smart AI speakers rely on Automatic Speech Recognition (ASR), Natural Language Understanding (NLU), and Text-to-Speech (TTS) synthesis."
+      },
+      {
+        origNum: 2,
+        type: "tf",
+        prompt: "Huawei's all-scenario AI solutions can be deployed in all kinds of environments, including public cloud, private clouds, various forms of edge computing, industrial IoT devices, and consumer devices.",
+        options: ["True", "False"],
+        answer: "True",
+        note: "Huawei's full-stack, all-scenario AI portfolio covers public/private cloud, edge computing, industrial IoT, and consumer devices."
+      },
+      {
+        origNum: 3,
+        type: "tf",
+        prompt: "Typically, in a network that uses sigmoid, the gradient decreases to 0 within five layers, making the network difficult to train.",
+        options: ["True", "False"],
+        answer: "True",
+        note: "The maximum derivative of Sigmoid is 0.25; multiplying values <= 0.25 across layers causes exponential gradient decay within ~5 layers."
+      },
+      {
+        origNum: 4,
+        type: "tf",
+        prompt: "When you train a deep neural network with the softsign function, if the network is very deep, an increasing number of back-propagated gradients fall into the saturation area, making the gradient module smaller and finally close to 0, and the weight cannot be updated.",
+        options: ["True", "False"],
+        answer: "True",
+        note: "Although Softsign saturates more gradually than Tanh, large inputs in very deep networks still push derivatives toward zero."
+      },
+      {
+        origNum: 5,
+        type: "tf",
+        prompt: "The tanh function can effectively solve the vanishing gradient problem.",
+        options: ["True", "False"],
+        answer: "False",
+        note: "Tanh still saturates at -1 and +1 for large inputs, causing vanishing gradients in deep networks (unlike ReLU)."
+      },
+      {
+        origNum: 6,
+        type: "tf",
+        prompt: "L1 regularization is referred to as weight decay.",
+        options: ["True", "False"],
+        answer: "False",
+        note: "L2 regularization is referred to as weight decay because its squared penalty shrinks weights proportionally during gradient descent; L1 regularization promotes sparsity by driving weights to zero."
+      },
+      {
+        origNum: 7,
+        type: "tf",
+        prompt: "If the hyperparameter search space is large, random search is better than grid search.",
+        options: ["True", "False"],
+        answer: "True",
+        note: "Random search explores far more unique values of important hyperparameters within the same computational budget than grid search."
+      },
+      {
+        origNum: 8,
+        type: "tf",
+        prompt: "In a random search, each setting item is sampled from possible parameter values to find the optimal parameter subset.",
+        options: ["True", "False"],
+        answer: "True",
+        note: "Random search randomly samples candidate configurations from defined hyperparameter distributions/sets to find the optimal combination."
+      },
+      {
+        origNum: 9,
+        type: "tf",
+        prompt: "Assuming a dataset contains the areas and prices of 21,613 housing units in a city, you can use a classification model to predict the prices of other housing units in the city.",
+        options: ["True", "False"],
+        answer: "False",
+        note: "Predicting continuous numerical prices requires a regression model rather than a classification model."
+      },
+      {
+        origNum: 10,
+        type: "tf",
+        prompt: "The emergence of foundation models represents a shift from weak AI to general AI.",
+        options: ["True", "False"],
+        answer: "False",
+        note: "Foundation models remain within Narrow (Weak) AI; Artificial General Intelligence (AGI) has not been achieved."
+      },
+      {
+        origNum: 11,
+        type: "tf",
+        prompt: "Batch normalization is a technique used in deep learning to optimize training. It reduces the dependence on initial weights and learning rates, resulting in improved model performance.",
+        options: ["True", "False"],
+        answer: "True",
+        note: "Batch Normalization normalizes mini-batch layer activations, stabilizing training and reducing sensitivity to initialization and learning rates."
+      },
+      {
+        origNum: 12,
+        type: "tf",
+        prompt: "In data parallelism, the data of each training batch is split into N parts, forward propagation is performed across computing units, and the loss value calculated by each card is aggregated on the master node.",
+        options: ["True", "False"],
+        answer: "False",
+        note: "In data parallelism, gradients (not loss values) computed on each device are aggregated/synchronized across devices to update parameters."
+      },
+      {
+        origNum: 13,
+        type: "tf",
+        prompt: "In pipeline parallelism, the parameters of each layer of a model are split into multiple parts and distributed to multiple computing units. After the forward computation is complete, the gradients are combined on the master computing unit in the original splitting mode.",
+        options: ["True", "False"],
+        answer: "False",
+        note: "Splitting intra-layer parameters across devices describes tensor parallelism; pipeline parallelism partitions consecutive model layers across devices."
+      },
+      {
+        origNum: 14,
+        type: "tf",
+        prompt: "Model fine-tuning is to adjust the model structure and the number of trainable parameters based on the pre-trained model, and to use more diverse data for training.",
+        options: ["True", "False"],
+        answer: "False",
+        note: "Fine-tuning typically preserves the core pre-trained architecture and adapts model weights using smaller, task-specific labeled datasets."
+      },
+      {
+        origNum: 15,
+        type: "tf",
+        prompt: "The core idea of adapter tuning is to add adapter modules to specific layers of a pre-trained model. These modules usually consist of two small neural networks: one for dimensionality reduction and the other for augmentation.",
+        options: ["True", "False"],
+        answer: "True",
+        note: "Adapter tuning inserts lightweight bottleneck modules (down-projection for dimensionality reduction + up-projection) while freezing base model weights."
+      },
+
+      // ==================== SINGLE-CHOICE (19 Questions: Original 16–24, 25–35) ====================
+      {
+        origNum: 16,
+        type: "single",
+        prompt: "Without considering any regularization terms, the support vectors of a support vector machine (SVM) are composed of ( ).",
+        options: [
+          { key: "A", text: "Points on the separating hyperplane" },
+          { key: "B", text: "The points farthest from the separating hyperplane" },
+          { key: "C", text: "The points closest to the separating hyperplane" },
+          { key: "D", text: "Points of a certain type" }
+        ],
+        answer: "C",
+        note: "Support vectors are the training samples lying on the margin boundaries—the points closest to the separating hyperplane."
+      },
+      {
+        origNum: 17,
+        type: "single",
+        prompt: "During neural network training, which of the following values is continuously updated using the gradient descent method to minimize the loss function?",
+        options: [
+          { key: "A", text: "Hyperparameters" },
+          { key: "B", text: "Feature value" },
+          { key: "C", text: "Number of samples" },
+          { key: "D", text: "Parameters" }
+        ],
+        answer: "D",
+        note: "Model parameters (weights and biases) are iteratively updated via gradient descent during training."
+      },
+      {
+        origNum: 18,
+        type: "single",
+        prompt: "The sigmoid activation function is monotonic and continuous, has bounded outputs, and makes the network easy to converge. It was popular for a while, but when the network is deep, which one of these problems is sigmoid associated with?",
+        options: [
+          { key: "A", text: "Gradient reduction" },
+          { key: "B", text: "Vanishing gradient" },
+          { key: "C", text: "XOR Problem" },
+          { key: "D", text: "Overfitting" }
+        ],
+        answer: "B",
+        note: "Saturating tails and a maximum derivative of 0.25 cause the vanishing gradient problem in deep networks."
+      },
+      {
+        origNum: 19,
+        type: "single",
+        prompt: "Which of the following functions can be used to alleviate the vanishing gradient problem?",
+        options: [
+          { key: "A", text: "Sigmoid" },
+          { key: "B", text: "Tanh" },
+          { key: "C", text: "Softsign" },
+          { key: "D", text: "ReLU" }
+        ],
+        answer: "D",
+        note: "ReLU maintains a constant derivative of 1 for positive inputs, preventing exponential gradient decay."
+      },
+      {
+        origNum: 20,
+        type: "single",
+        prompt: "If a 32 x 32 image is input and a 5 x 5 kernel is used for convolution with the stride of 1, the size of the output image is ( ).",
+        options: [
+          { key: "A", text: "28 x 28" },
+          { key: "B", text: "29 x 29" },
+          { key: "C", text: "28 x 23" },
+          { key: "D", text: "23 x 23" }
+        ],
+        answer: "A",
+        note: "Output size = (32 - 5) / 1 + 1 = 28, producing a 28 x 28 feature map."
+      },
+      {
+        origNum: 21,
+        type: "single",
+        prompt: "A manufacturer wants to produce virtual assistants for hospital use. For virtual assistants, which of the following technologies is used for voiceprint recognition?",
+        options: [
+          { key: "A", text: "Speech recognition and processing" },
+          { key: "B", text: "Image recognition and processing" },
+          { key: "C", text: "Expert system and knowledge graph" },
+          { key: "D", text: "Image generation and enhancement" }
+        ],
+        answer: "A",
+        note: "Voiceprint (speaker) recognition processes acoustic vocal characteristics under speech recognition and processing."
+      },
+      {
+        origNum: 22,
+        type: "single",
+        prompt: "Which of the following is NOT a use case for natural language processing?",
+        options: [
+          { key: "A", text: "Public opinion analysis" },
+          { key: "B", text: "Machine translation" },
+          { key: "C", text: "Text classification" },
+          { key: "D", text: "Image recognition" }
+        ],
+        answer: "D",
+        note: "Image recognition is a Computer Vision (CV) task, not Natural Language Processing (NLP)."
+      },
+      {
+        origNum: 23,
+        type: "single",
+        prompt: "Which of the following is NOT a recurrent neural network?",
+        options: [
+          { key: "A", text: "RNN" },
+          { key: "B", text: "LSTM" },
+          { key: "C", text: "CNN" },
+          { key: "D", text: "GRU" }
+        ],
+        answer: "C",
+        note: "CNN (Convolutional Neural Network) is a feedforward spatial architecture, whereas RNN, LSTM, and GRU are recurrent networks."
+      },
+      {
+        origNum: 24,
+        type: "single",
+        prompt: "Within the broad landscape of large language models built on the Transformer architecture, which roadmap does GPT belong to?",
+        options: [
+          { key: "A", text: "Encoder-Only" },
+          { key: "B", text: "Decoder-Only" },
+          { key: "C", text: "Encoder-Decoder" },
+          { key: "D", text: "Decoder-Encoder" }
+        ],
+        answer: "B",
+        note: "GPT uses an autoregressive Decoder-Only Transformer architecture (BERT is Encoder-Only; T5 is Encoder-Decoder)."
+      },
+      {
+        origNum: 25,
+        type: "single",
+        prompt: "Which of the following statements about different optimizers is false?",
+        options: [
+          { key: "A", text: "RMSprop solves the problem of the Adagrad optimizer ending too early." },
+          { key: "B", text: "Compared with RMSprop, Adagrad is more sensitive to gradient changes." },
+          { key: "C", text: "Both Adagrad and RMSprop can set adaptive learning rate for parameters." },
+          { key: "D", text: "Adam requires bias correction for initial iterations." }
+        ],
+        answer: "B",
+        note: "RMSprop uses an exponentially weighted moving average, making RMSprop more responsive to recent gradient changes than Adagrad."
+      },
+      {
+        origNum: 26,
+        type: "single",
+        prompt: "A computer uses labeled images to learn and distinguish between images of apples and those of pears. What is the name of this learning method?",
+        options: [
+          { key: "A", text: "Supervised learning" },
+          { key: "B", text: "Unsupervised learning" },
+          { key: "C", text: "Semi-supervised learning" },
+          { key: "D", text: "Reinforcement learning" }
+        ],
+        answer: "A",
+        note: "Learning from labeled input-output pairs (images tagged as apple or pear) is Supervised Learning."
+      },
+      {
+        origNum: 27,
+        type: "single",
+        prompt: "Which of the following statements is true about classification models and regression models in machine learning?",
+        options: [
+          { key: "A", text: "For regression problems, the output variables are discrete values. For classification problems, the output variables are continuous." },
+          { key: "B", text: "The most commonly used indicators for evaluating regression and classification problems are the accuracy and the recall rate." },
+          { key: "C", text: "Overfitting may occur in both regression and classification problems." },
+          { key: "D", text: "Logistic regression is a typical regression model." }
+        ],
+        answer: "C",
+        note: "Overfitting can occur in both regression and classification tasks when a model memorizes training noise."
+      },
+      {
+        origNum: 28,
+        type: "single",
+        prompt: "Which of the following statements about support vector machines (SVMs) is false?",
+        options: [
+          { key: "A", text: "SVMs are classification models. Their basic model is the linear classifier that maximizes the width of the gap between the two categories in the feature space." },
+          { key: "B", text: "SVMs also have a kernel trick, which makes them non-linear classifiers." },
+          { key: "C", text: "In the case of linear inseparability, non-linear mapping algorithms are used to convert the linearly inseparable samples of low-dimensional input space into samples of high-dimensional feature space. In this way, samples become linearly separable." },
+          { key: "D", text: "SVMs only apply to linear classification." }
+        ],
+        answer: "D",
+        note: "With kernel functions (e.g., RBF, polynomial), SVMs handle non-linear classification as well as regression (SVR)."
+      },
+      {
+        origNum: 29,
+        type: "single",
+        prompt: "Which of the following is NOT an AI deep learning framework?",
+        options: [
+          { key: "A", text: "TensorFlow" },
+          { key: "B", text: "Scikit-learn" },
+          { key: "C", text: "PyTorch" },
+          { key: "D", text: "Caffe" }
+        ],
+        answer: "B",
+        note: "Scikit-learn is a classical machine learning library, not a deep learning neural network framework."
+      },
+      {
+        origNum: 30,
+        type: "single",
+        prompt: "Which of the following are used in TensorFlow to describe the computation process?",
+        options: [
+          { key: "A", text: "Parameter" },
+          { key: "B", text: "Session" },
+          { key: "C", text: "Data flow" },
+          { key: "D", text: "Tensor" }
+        ],
+        answer: "C",
+        note: "TensorFlow models computations as Data Flow graphs where nodes are operations and edges carry tensors."
+      },
+      {
+        origNum: 31,
+        type: "single",
+        prompt: "If a 32 x 32 feature map is processed through a pooling layer with a stride of 2, the size of the output map is ( ).",
+        options: [
+          { key: "A", text: "30 x 30" },
+          { key: "B", text: "16 x 16" },
+          { key: "C", text: "29 x 29" },
+          { key: "D", text: "15 x 15" }
+        ],
+        answer: "B",
+        note: "Pooling with stride 2 halves each spatial dimension: 32 / 2 = 16 (16 x 16)."
+      },
+      {
+        origNum: 32,
+        type: "single",
+        prompt: "Which of the following is NOT a characteristic of PyTorch?",
+        options: [
+          { key: "A", text: "Python first" },
+          { key: "B", text: "Easy to debug" },
+          { key: "C", text: "Extensive ecosystem" },
+          { key: "D", text: "Default use of static maps" }
+        ],
+        answer: "D",
+        note: "PyTorch uses dynamic computation graphs (eager execution) by default rather than static graphs."
+      },
+      {
+        origNum: 33,
+        type: "single",
+        prompt: "Which of the following is not an advanced AI application?",
+        options: [
+          { key: "A", text: "Knowledge graph" },
+          { key: "B", text: "Quantum computing" },
+          { key: "C", text: "SDN" },
+          { key: "D", text: "Intelligent driving" }
+        ],
+        answer: "C",
+        note: "SDN (Software-Defined Networking) is a networking architecture rather than an AI application."
+      },
+      {
+        origNum: 34,
+        type: "single",
+        prompt: "Which of the following statements is true about the training of large models?",
+        options: [
+          { key: "A", text: "Foundation models cannot be directly deployed." },
+          { key: "B", text: "The pre-training of large models requires a large amount of high-quality data." },
+          { key: "C", text: "Unlabeled data used in the pre-training phase of large models must be used in the fine-tuning phase." },
+          { key: "D", text: "Large models have emergent abilities, and therefore they do not need to be aligned with human values." }
+        ],
+        answer: "B",
+        note: "Large foundation models require massive quantities of high-quality pre-training data to develop strong general representations."
+      },
+      {
+        origNum: 35,
+        type: "single",
+        prompt: "Tensor parallelism is a common method for parallel training of large models. Which of the following types of model data is split to different devices?",
+        options: [
+          { key: "A", text: "Gradient" },
+          { key: "B", text: "Optimizer" },
+          { key: "C", text: "Input data" },
+          { key: "D", text: "Model parameters" }
+        ],
+        answer: "D",
+        note: "Tensor parallelism splits individual layer weight tensors (model parameters) across multiple devices."
+      },
+
+      // ==================== MULTIPLE-CHOICE (20 Questions: Original 36–53, 55 — wait: 19 items? Let's verify count) ====================
+      // ==================== MULTIPLE-CHOICE (20 Questions: 36–55) ====================
+      {
+        origNum: 36,
+        type: "multi",
+        prompt: "What are the main schools of thought in AI?",
+        options: [
+          { key: "A", text: "Symbolism" },
+          { key: "B", text: "Illusionism" },
+          { key: "C", text: "Actionism" },
+          { key: "D", text: "Connectionism" }
+        ],
+        answer: ["A", "C", "D"],
+        note: "The three primary schools of AI are Symbolism, Connectionism, and Actionism (Behaviorism)."
+      },
+      {
+        origNum: 37,
+        type: "multi",
+        prompt: "What are the layers used in Transformer to capture time dependencies within a sequence?",
+        options: [
+          { key: "A", text: "Residual layer" },
+          { key: "B", text: "Self-attention layer" },
+          { key: "C", text: "Location code" },
+          { key: "D", text: "Feed-forward network layer" }
+        ],
+        answer: ["B", "C"],
+        note: "Transformers capture sequential order and dependencies using Positional Encoding (Location code) and Self-Attention layers."
+      },
+      {
+        origNum: 38,
+        type: "multi",
+        prompt: "During the calculation of the attention mechanism, which of the following are required for similarity calculation to obtain the attention score?",
+        options: [
+          { key: "A", text: "Query" },
+          { key: "B", text: "Weight" },
+          { key: "C", text: "Value" },
+          { key: "D", text: "Key" }
+        ],
+        answer: ["A", "D"],
+        note: "Attention similarity scores are calculated from the dot product of Query (Q) and Key (K)."
+      },
+      {
+        origNum: 39,
+        type: "multi",
+        prompt: "Which of the following are common evaluation metrics for classification tasks?",
+        options: [
+          { key: "A", text: "Accuracy" },
+          { key: "B", text: "Precision" },
+          { key: "C", text: "Recall rate" },
+          { key: "D", text: "Mean squared error" }
+        ],
+        answer: ["A", "B", "C"],
+        note: "Accuracy, Precision, and Recall evaluate classification models; MSE evaluates regression."
+      },
+      {
+        origNum: 40,
+        type: "multi",
+        prompt: "Which of the following hyperparameters may be defined during model training?",
+        options: [
+          { key: "A", text: "Batch size" },
+          { key: "B", text: "Learning rate" },
+          { key: "C", text: "Optimizer type" },
+          { key: "D", text: "Loss value" }
+        ],
+        answer: ["A", "B", "C"],
+        note: "Batch size, learning rate, and optimizer type are training hyperparameters; loss value is a computed output."
+      },
+      {
+        origNum: 41,
+        type: "multi",
+        prompt: "Optimizers are often used to accelerate training of deep learning neural networks. Which of the following are deep learning optimizers?",
+        options: [
+          { key: "A", text: "Momentum" },
+          { key: "B", text: "Adagrad" },
+          { key: "C", text: "RMSprop" },
+          { key: "D", text: "Adam" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        note: "Momentum, Adagrad, RMSprop, and Adam are all standard deep learning optimizers."
+      },
+      {
+        origNum: 42,
+        type: "multi",
+        prompt: "Which of the following statements about some of the subfields of AI are true?",
+        options: [
+          { key: "A", text: "Computer vision is a science that studies how to make computers \"see\" things." },
+          { key: "B", text: "Speech processing is a general term for different speech processing methods and techniques, including the study of vocalization, the collection of statistics related to speech signals, speech recognition, speech synthesis, and speech perception." },
+          { key: "C", text: "Natural language processing studies how to use computer technology to understand and use human language." },
+          { key: "D", text: "Autonomous driving does not require speech processing or computer vision." }
+        ],
+        answer: ["A", "B", "C"],
+        note: "A, B, and C accurately define CV, Speech Processing, and NLP. Autonomous driving heavily relies on Computer Vision."
+      },
+      {
+        origNum: 43,
+        type: "multi",
+        prompt: "Which of the following are common activation functions of neural networks?",
+        options: [
+          { key: "A", text: "Dropout" },
+          { key: "B", text: "Sigmoid" },
+          { key: "C", text: "tanh" },
+          { key: "D", text: "Leaky ReLU" }
+        ],
+        answer: ["B", "C", "D"],
+        note: "Sigmoid, tanh, and Leaky ReLU are activation functions; Dropout is a regularization technique."
+      },
+      {
+        origNum: 44,
+        type: "multi",
+        prompt: "Which of the following comprise the Adam optimizer?",
+        options: [
+          { key: "A", text: "Momentum" },
+          { key: "B", text: "Adagrad" },
+          { key: "C", text: "RMSprop" },
+          { key: "D", text: "Nesterov" }
+        ],
+        answer: ["A", "C"],
+        note: "Adam combines first-moment estimation (Momentum) with second-moment adaptive scaling (RMSprop)."
+      },
+      {
+        origNum: 45,
+        type: "multi",
+        prompt: "Which of the following statements about datasets are true?",
+        options: [
+          { key: "A", text: "A dataset is a collection of data used in machine learning tasks. Each piece of data is called a sample." },
+          { key: "B", text: "Events or attributes that reflect the particular performance or nature of a sample are called features." },
+          { key: "C", text: "A training set is a dataset used in the training process, where each sample is referred to as a training sample." },
+          { key: "D", text: "Learning (or training) is the process of building a model from data." }
+        ],
+        answer: ["A", "B", "C", "D"],
+        note: "All four statements correctly define core machine learning concepts: dataset, sample, feature, training set, and learning."
+      },
+      {
+        origNum: 46,
+        type: "multi",
+        prompt: "Which of the following statements about data preprocessing are true?",
+        options: [
+          { key: "A", text: "Data cleansing is a process of filling in missing values, as well as detecting and eliminating noise and exceptions." },
+          { key: "B", text: "Data dimension reduction aims to simplify data attributes and avoid the curse of dimensionality." },
+          { key: "C", text: "Data standardization aims to reduce noise data and improve model accuracy by standardizing data." },
+          { key: "D", text: "Machine learning tasks generate results in the form of model outputs. Therefore, model training is more important than data preprocessing." }
+        ],
+        answer: ["A", "B"],
+        note: "Standardization rescales feature distributions rather than removing noise, and data preprocessing is just as critical as training."
+      },
+      {
+        origNum: 47,
+        type: "multi",
+        prompt: "Which of the following statements about model parameters and hyperparameters are true?",
+        options: [
+          { key: "A", text: "Models contain both parameters and hyperparameters." },
+          { key: "B", text: "Hyperparameters are automatically learned by models." },
+          { key: "C", text: "Hyperparameters are manually set." },
+          { key: "D", text: "Hyperparameters can be used to control training." }
+        ],
+        answer: ["A", "C", "D"],
+        note: "Parameters are learned automatically from data; hyperparameters are set externally to control the training process."
+      },
+      {
+        origNum: 48,
+        type: "multi",
+        prompt: "Data augmentation can improve model robustness and avoid overfitting. Which of the following are data augmentation methods?",
+        options: [
+          { key: "A", text: "Batch normalization" },
+          { key: "B", text: "Image contrast change" },
+          { key: "C", text: "Image noise adding" },
+          { key: "D", text: "Random crop" }
+        ],
+        answer: ["B", "C", "D"],
+        note: "Contrast adjustment, noise injection, and random cropping augment training images; Batch Normalization is a network layer."
+      },
+      {
+        origNum: 49,
+        type: "multi",
+        prompt: "Which of the following are characteristics of eager execution in TensorFlow 2.x?",
+        options: [
+          { key: "A", text: "High performance" },
+          { key: "B", text: "Deployability" },
+          { key: "C", text: "Intuitiveness" },
+          { key: "D", text: "Flexibility" }
+        ],
+        answer: ["C", "D"],
+        note: "Eager execution provides Intuitiveness and Flexibility; Graph execution (@tf.function) provides High performance and Deployability."
+      },
+      {
+        origNum: 50,
+        type: "multi",
+        prompt: "The process of developing AI applications includes ( ).",
+        options: [
+          { key: "A", text: "Data preprocessing" },
+          { key: "B", text: "Modeling" },
+          { key: "C", text: "Model training" },
+          { key: "D", text: "Model deployment" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        note: "The end-to-end AI workflow consists of data preprocessing, modeling, model training, and model deployment."
+      },
+      {
+        origNum: 51,
+        type: "multi",
+        prompt: "Which of the following statements about large models are true?",
+        options: [
+          { key: "A", text: "A large amount of data is required for training." },
+          { key: "B", text: "The model parameter scale is large." },
+          { key: "C", text: "Training data does not need to be cleansed because this helps models learn how to process error information." },
+          { key: "D", text: "The generalization capability of large models is stronger than that of small models." }
+        ],
+        answer: ["A", "B", "D"],
+        note: "Large models require massive cleansed datasets, have huge parameter scales, and exhibit superior generalization."
+      },
+      {
+        origNum: 52,
+        type: "multi",
+        prompt: "Which of the following fields can large model technologies be applied to?",
+        options: [
+          { key: "A", text: "Autonomous driving" },
+          { key: "B", text: "Robots" },
+          { key: "C", text: "Translation" },
+          { key: "D", text: "Finance" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        note: "Large foundation models are applied across autonomous driving, robotics, machine translation, and finance."
+      },
+      {
+        origNum: 53,
+        type: "multi",
+        prompt: "Which of the following may be included in the training dataset of GPT-3?",
+        options: [
+          { key: "A", text: "COCO2017" },
+          { key: "B", text: "Common Crawl" },
+          { key: "C", text: "Wikipedia" },
+          { key: "D", text: "Books1" }
+        ],
+        answer: ["B", "C", "D"],
+        note: "GPT-3 was trained on Common Crawl, WebText2, Books1, Books2, and Wikipedia (COCO2017 is an image dataset)."
+      },
+      {
+        origNum: 54,
+        type: "multi",
+        prompt: "Which of the following fine-tuning methods do not change the Transformer block structure of a large model?",
+        options: [
+          { key: "A", text: "Adapter tuning" },
+          { key: "B", text: "Prefix tuning" },
+          { key: "C", text: "Prompt tuning" },
+          { key: "D", text: "LoRA" }
+        ],
+        answer: ["B", "C", "D"],
+        note: "Prefix tuning (prepends continuous vectors to keys/values), Prompt tuning (prepends trainable soft tokens to input embeddings), and LoRA (adds parallel low-rank matrices that merge with weights at inference) preserve the Transformer block structure, whereas Adapter tuning inserts new bottleneck layers inside each block."
+      },
+      {
+        origNum: 55,
+        type: "multi",
+        prompt: "The development of large models requires not only training and fine-tuning, but also evaluation. Which of the following are reasons for evaluating large models?",
+        options: [
+          { key: "A", text: "Improving the accuracy of model outputs" },
+          { key: "B", text: "Evaluating the capabilities of large models" },
+          { key: "C", text: "Providing reference for enterprises to select models" },
+          { key: "D", text: "Aligning large models with human values" }
+        ],
+        answer: ["B", "C", "D"],
+        note: "Model evaluation measures capabilities, guides enterprise model selection, and verifies alignment with human values."
+      },
+
+      // ==================== FILL IN THE BLANK (5 Questions: 56–60) ====================
+      {
+        origNum: 56,
+        type: "fib",
+        prompt: "On a convolution layer of a convolutional neural network, if there are 128 3 x 3 convolution kernels and the size of the input feature map is 28 x 28 x 64, the depth of a convolution kernel is ______. (Enter a number.)",
+        accepted: ["64"],
+        displayAnswer: "64",
+        note: "The depth (channel count) of each convolution kernel must match the input feature map's channel depth (64)."
+      },
+      {
+        origNum: 57,
+        type: "fib",
+        prompt: "CNN stands for ______.",
+        accepted: ["convolutional neural network"],
+        displayAnswer: "Convolutional Neural Network",
+        note: "CNN stands for Convolutional Neural Network."
+      },
+      {
+        origNum: 58,
+        type: "fib",
+        prompt: "A/An ______ is a binary classification model that is based on a linear classifier defined in the feature space. (Enter an abbreviation.)",
+        accepted: ["svm"],
+        displayAnswer: "SVM",
+        note: "SVM (Support Vector Machine) is fundamentally a maximum-margin binary linear classifier in feature space."
+      },
+      {
+        origNum: 59,
+        type: "fib",
+        prompt: "In multi-class tasks, the sum of all output probability values of the Softmax function is ______. (Enter a number.)",
+        accepted: ["1", "1.0"],
+        displayAnswer: "1",
+        note: "Softmax normalizes logits into a probability distribution whose outputs sum to 1."
+      },
+      {
+        origNum: 60,
+        type: "fib",
+        prompt: "In k-fold cross-validation, the existing data is divided into ______ groups.",
+        accepted: ["k"],
+        displayAnswer: "k",
+        note: "k-fold cross-validation partitions the dataset into k equal-sized subsets (folds)."
+      }
+    ];
+
+    /* ==========================================================================
+       STATE MANAGEMENT
+       ========================================================================== */
+    const EXAM_DURATION_SEC = 60 * 60;
+    let examState = {
+      userAnswers: {},     // idx -> string | string[]
+      checked: {},         // idx -> boolean
+      examSubmitted: false,
+      examFilter: "all",
+      studyFilter: "all",
+      activeView: "exam",  // 'exam' | 'answers'
+      secondsRemaining: EXAM_DURATION_SEC,
+      timerPaused: false,
+      timerHandle: null
+    };
+
+    function initApp() {
+      syncFilterCounts();
+      renderExamList();
+      renderDirectAnswers();
+      updateHeaderScore();
+      startCountdown();
+    }
+
+    function syncFilterCounts() {
+      const counts = {
+        all: QUESTION_BANK.length,
+        tf: QUESTION_BANK.filter(q => q.type === "tf").length,
+        single: QUESTION_BANK.filter(q => q.type === "single").length,
+        multi: QUESTION_BANK.filter(q => q.type === "multi").length,
+        fib: QUESTION_BANK.filter(q => q.type === "fib").length
+      };
+
+      const labels = {
+        all: `All (${counts.all})`,
+        tf: `True / False (${counts.tf})`,
+        single: `Single-Choice (${counts.single})`,
+        multi: `Multiple-Choice (${counts.multi})`,
+        fib: `Fill in Blank (${counts.fib})`
+      };
+
+      document.querySelectorAll("#exam-filter-bar .filter-btn").forEach(btn => {
+        btn.textContent = labels[btn.dataset.type];
+      });
+      document.querySelectorAll("#study-filter-bar .filter-btn").forEach(btn => {
+        btn.textContent = labels[btn.dataset.stype];
+      });
+    }
+
+    /* ==========================================================================
+       COUNTDOWN TIMER
+       ========================================================================== */
+    function startCountdown() {
+      if (examState.timerHandle) clearInterval(examState.timerHandle);
+      examState.timerHandle = setInterval(() => {
+        if (examState.examSubmitted || examState.timerPaused) return;
+        examState.secondsRemaining--;
+        renderTimer();
+        if (examState.secondsRemaining <= 0) {
+          clearInterval(examState.timerHandle);
+          showToast("Time expired. Submitting exam automatically.");
+          submitFullExam();
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      if (examState.examSubmitted) return;
+      examState.timerPaused = !examState.timerPaused;
+      renderTimer();
+      showToast(examState.timerPaused ? "Timer paused." : "Timer resumed.");
+    }
+
+    function renderTimer() {
+      const s = Math.max(0, examState.secondsRemaining);
+      const mins = String(Math.floor(s / 60)).padStart(2, "0");
+      const secs = String(s % 60).padStart(2, "0");
+      const pill = document.getElementById("timer-pill");
+      pill.textContent = examState.timerPaused ? `Paused: ${mins}:${secs}` : `Time: ${mins}:${secs}`;
+
+      pill.classList.remove("timer-warn", "timer-danger");
+      if (s <= 60) {
+        pill.classList.add("timer-danger");
+      } else if (s <= 300) {
+        pill.classList.add("timer-warn");
+      }
+    }
+
+    /* ==========================================================================
+       ANSWER EVALUATION & LIVE SCORE (OUT OF 1000)
+       ========================================================================== */
+    function hasAnswer(idx) {
+      const val = examState.userAnswers[idx];
+      if (Array.isArray(val)) return val.length > 0;
+      if (typeof val === "string") return val.trim().length > 0;
+      return false;
+    }
+
+    function isCorrect(idx) {
+      const q = QUESTION_BANK[idx];
+      const val = examState.userAnswers[idx];
+      if (!hasAnswer(idx)) return false;
+
+      if (q.type === "tf" || q.type === "single") {
+        return val === q.answer;
+      }
+      if (q.type === "multi") {
+        if (!Array.isArray(val)) return false;
+        return [...val].sort().join(",") === [...q.answer].sort().join(",");
+      }
+      if (q.type === "fib") {
+        const normalized = val.trim().toLowerCase().replace(/\s+/g, " ");
+        return q.accepted.includes(normalized);
+      }
+      return false;
+    }
+
+    function updateHeaderScore() {
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      QUESTION_BANK.forEach((_, idx) => {
+        if (hasAnswer(idx)) answeredCount++;
+        // Count score for checked or submitted questions (or live if submitted)
+        if ((examState.checked[idx] || examState.examSubmitted) && isCorrect(idx)) {
+          correctCount++;
+        }
+      });
+
+      const scaledScore = Math.round((correctCount / QUESTION_BANK.length) * 1000);
+      document.getElementById("score-pill").textContent =
+        `Score: ${scaledScore} / 1000 (${correctCount}/${QUESTION_BANK.length})`;
+      document.getElementById("bottom-progress-text").textContent =
+        `Answered ${answeredCount} of ${QUESTION_BANK.length} questions.`;
+    }
+
+    /* ==========================================================================
+       VIEW SWITCHING (EXAM PAGE <-> DIRECT ANSWERS PAGE)
+       ========================================================================== */
+    function toggleDirectAnswersView() {
+      if (examState.activeView === "exam") {
+        openDirectAnswersView();
+      } else {
+        examState.activeView = "exam";
+        document.getElementById("exam-view").classList.add("active");
+        document.getElementById("answers-view").classList.remove("active");
+        const btn = document.getElementById("btn-toggle-view");
+        btn.textContent = "Direct Answers";
+        btn.classList.remove("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openDirectAnswersView() {
+      examState.activeView = "answers";
+      document.getElementById("exam-view").classList.remove("active");
+      document.getElementById("answers-view").classList.add("active");
+      const btn = document.getElementById("btn-toggle-view");
+      btn.textContent = "Back to Exam";
+      btn.classList.add("active");
+    }
+
+    /* ==========================================================================
+       RENDER CONTINUOUS SINGLE-PAGE EXAM LIST
+       ========================================================================== */
+    function setExamFilter(type) {
+      examState.examFilter = type;
+      document.querySelectorAll("#exam-filter-bar .filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.type === type);
+      });
+      renderExamList();
+    }
+
+    function getBadgeTitle(type) {
+      if (type === "tf") return "TRUE/FALSE";
+      if (type === "single") return "SINGLE-CHOICE";
+      if (type === "multi") return "MULTIPLE-CHOICE";
+      return "FILL IN THE BLANK";
+    }
+
+    function renderExamList() {
+      const container = document.getElementById("exam-questions-container");
+      container.innerHTML = "";
+
+      QUESTION_BANK.forEach((q, idx) => {
+        if (examState.examFilter !== "all" && q.type !== examState.examFilter) return;
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `q-card-${idx}`;
+
+        const locked = Boolean(examState.checked[idx] || examState.examSubmitted);
+        const userVal = examState.userAnswers[idx];
+
+        let bodyHTML = "";
+        if (q.type === "tf" || q.type === "single" || q.type === "multi") {
+          const inputType = q.type === "multi" ? "checkbox" : "radio";
+          const optionsHTML = q.options.map(opt => {
+            const optVal = q.type === "tf" ? opt : opt.key;
+            const optLabel = q.type === "tf" ? opt : `${opt.key}. ${opt.text}`;
+            const isSelected = q.type === "multi"
+              ? Array.isArray(userVal) && userVal.includes(optVal)
+              : userVal === optVal;
+
+            let rowClass = "option-row";
+            if (locked) rowClass += " locked";
+            if (isSelected && !locked) rowClass += " selected";
+
+            let tagHTML = "";
+            if (locked) {
+              const optIsRight = q.type === "multi"
+                ? q.answer.includes(optVal)
+                : q.answer === optVal;
+
+              if (optIsRight) {
+                rowClass += " correct-highlight";
+                tagHTML = `<span class="option-badge-tag correct">Correct</span>`;
+              } else if (isSelected) {
+                rowClass += " wrong-highlight";
+                tagHTML = `<span class="option-badge-tag wrong">Your Choice</span>`;
+              }
+            }
+
+            return `
+              <label class="${rowClass}">
+                <input
+                  type="${inputType}"
+                  name="question_${idx}"
+                  value="${escapeHTML(optVal)}"
+                  ${isSelected ? "checked" : ""}
+                  ${locked ? "disabled" : ""}
+                  onchange="onSelectOption(${idx}, '${escapeJS(optVal)}')"
+                />
+                <span class="option-text">${escapeHTML(optLabel)}</span>
+                ${tagHTML}
+              </label>
+            `;
+          }).join("");
+
+          bodyHTML = `<div class="options-group">${optionsHTML}</div>`;
+        } else {
+          let inputClass = "fib-input";
+          if (locked) {
+            inputClass += isCorrect(idx) ? " correct-highlight" : " wrong-highlight";
+          }
+          bodyHTML = `
+            <div class="fib-box">
+              <input
+                type="text"
+                class="${inputClass}"
+                placeholder="Enter your answer..."
+                value="${escapeHTML(userVal || "")}"
+                ${locked ? "disabled" : ""}
+                oninput="onInputFib(${idx}, this.value)"
+              />
+            </div>
+          `;
+        }
+
+        // Feedback block if checked or submitted
+        let feedbackHTML = "";
+        if (locked) {
+          const right = isCorrect(idx);
+          const correctText = q.type === "multi"
+            ? q.answer.join(", ")
+            : (q.type === "fib" ? q.displayAnswer : q.answer);
+
+          feedbackHTML = `
+            <div class="inline-feedback visible ${right ? "is-correct" : "is-wrong"}">
+              <div class="feedback-status">
+                ${right ? "Correct!" : "Incorrect."} Correct Answer: ${escapeHTML(correctText)}
+              </div>
+              <div class="feedback-note">${escapeHTML(q.note)}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-card-header">
+            <span class="q-number-label">Question ${idx + 1} of ${QUESTION_BANK.length}</span>
+            <span class="q-type-pill">${getBadgeTitle(q.type)}</span>
+          </div>
+          <div class="q-prompt">${escapeHTML(q.prompt)}</div>
+          ${bodyHTML}
+          <div class="q-card-footer">
+            <button
+              type="button"
+              class="btn-check-answer ${locked ? "checked" : ""}"
+              ${locked ? "disabled" : ""}
+              onclick="checkSingleQuestion(${idx})"
+            >
+              ${locked ? "Checked" : "Check Answer"}
+            </button>
+          </div>
+          ${feedbackHTML}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function onSelectOption(idx, value) {
+      if (examState.checked[idx] || examState.examSubmitted) return;
+      const q = QUESTION_BANK[idx];
+
+      if (q.type === "tf" || q.type === "single") {
+        examState.userAnswers[idx] = value;
+      } else if (q.type === "multi") {
+        const arr = Array.isArray(examState.userAnswers[idx]) ? [...examState.userAnswers[idx]] : [];
+        const foundAt = arr.indexOf(value);
+        if (foundAt === -1) arr.push(value);
+        else arr.splice(foundAt, 1);
+        examState.userAnswers[idx] = arr;
+      }
+
+      renderExamList();
+      updateHeaderScore();
+    }
+
+    function onInputFib(idx, value) {
+      if (examState.checked[idx] || examState.examSubmitted) return;
+      examState.userAnswers[idx] = value;
+      updateHeaderScore();
+    }
+
+    function checkSingleQuestion(idx) {
+      if (!hasAnswer(idx)) {
+        showToast(`Please select or enter an answer for Question ${idx + 1} first.`);
+        return;
+      }
+      examState.checked[idx] = true;
+      renderExamList();
+      updateHeaderScore();
+    }
+
+    /* ==========================================================================
+       SUBMIT & GRADE FULL EXAM
+       ========================================================================== */
+    function submitFullExam() {
+      examState.examSubmitted = true;
+      renderExamList();
+      updateHeaderScore();
+
+      const breakdown = {
+        tf: { name: "True / False", correct: 0, total: 0 },
+        single: { name: "Single-Choice", correct: 0, total: 0 },
+        multi: { name: "Multiple-Choice", correct: 0, total: 0 },
+        fib: { name: "Fill in the Blank", correct: 0, total: 0 }
+      };
+
+      let totalCorrect = 0;
+      QUESTION_BANK.forEach((q, idx) => {
+        breakdown[q.type].total++;
+        if (isCorrect(idx)) {
+          breakdown[q.type].correct++;
+          totalCorrect++;
+        }
+      });
+
+      const score1000 = Math.round((totalCorrect / QUESTION_BANK.length) * 1000);
+      const passed = score1000 >= 600;
+
+      const passTag = document.getElementById("modal-pass-tag");
+      passTag.textContent = passed ? "PASSED" : "FAILED";
+      passTag.className = `pass-tag ${passed ? "passed" : "failed"}`;
+
+      document.getElementById("modal-score-value").textContent = `${score1000} / 1000`;
+      document.getElementById("modal-score-sub").textContent =
+        `${totalCorrect} out of ${QUESTION_BANK.length} questions correct (Passing score: 600 / 1000)`;
+
+      const tbody = document.getElementById("modal-breakdown-body");
+      tbody.innerHTML = Object.values(breakdown).map(sec => {
+        const pct = sec.total ? Math.round((sec.correct / sec.total) * 100) : 0;
+        return `
+          <tr>
+            <td><strong>${sec.name}</strong></td>
+            <td>${sec.correct}</td>
+            <td>${sec.total}</td>
+            <td>${pct}%</td>
+          </tr>
+        `;
+      }).join("");
+
+      openModal("score-modal");
+    }
+
+    function resetExam() {
+      examState.userAnswers = {};
+      examState.checked = {};
+      examState.examSubmitted = false;
+      examState.timerPaused = false;
+      examState.secondsRemaining = EXAM_DURATION_SEC;
+      renderTimer();
+      startCountdown();
+      renderExamList();
+      updateHeaderScore();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Exam has been reset.");
+    }
+
+    function exportStudySheet() {
+      const lines = [
+        "HCIA-AI V4.0 MOCK EXAM - COMPLETE 60-QUESTION ANSWER KEY",
+        "Official ICT Competition / Mock Exam Bank (Questions 1-60)",
+        "==========================================================",
+        ""
+      ];
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const ans = q.type === "multi"
+          ? q.answer.join(", ")
+          : (q.type === "fib" ? q.displayAnswer : q.answer);
+        lines.push(`Question ${idx + 1} [${getBadgeTitle(q.type)}]: ${q.prompt}`);
+        if (q.options) {
+          q.options.forEach(opt => {
+            lines.push(typeof opt === "string" ? `  - ${opt}` : `  ${opt.key}. ${opt.text}`);
+          });
+        }
+        lines.push(`Answer: ${ans}`);
+        lines.push(`Explanation: ${q.note}`);
+        lines.push("");
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "HCIA_AI_V4_Mock_Exam_Answer_Key.txt";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("Answer key downloaded.");
+    }
+
+    /* ==========================================================================
+       RENDER PAGE 2: DIRECT ANSWERS VIEW
+       ========================================================================== */
+    function setStudyFilter(type) {
+      examState.studyFilter = type;
+      document.querySelectorAll("#study-filter-bar .filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.stype === type);
+      });
+      renderDirectAnswers();
+    }
+
+    function renderDirectAnswers() {
+      const container = document.getElementById("direct-answers-container");
+      const query = document.getElementById("study-search-input").value.trim().toLowerCase();
+      container.innerHTML = "";
+
+      const matches = QUESTION_BANK.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+        if (examState.studyFilter !== "all" && q.type !== examState.studyFilter) return false;
+        if (!query) return true;
+        const textPool = [
+          q.prompt,
+          q.note,
+          q.displayAnswer || "",
+          Array.isArray(q.answer) ? q.answer.join(" ") : (q.answer || ""),
+          ...(q.options ? q.options.map(o => (typeof o === "string" ? o : `${o.key} ${o.text}`)) : [])
+        ].join(" ").toLowerCase();
+        return textPool.includes(query);
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="q-card" style="text-align:center; color: var(--text-muted);">
+            No matching questions found for "${escapeHTML(query)}".
+          </div>
+        `;
+        return;
+      }
+
+      matches.forEach(({ q, idx }) => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+
+        let optsHTML = "";
+        if (q.type === "tf") {
+          optsHTML = `<div class="options-group">
+            ${q.options.map(opt => `
+              <div class="option-row locked ${opt === q.answer ? "correct-highlight" : ""}">
+                <span class="option-text">${opt}</span>
+                ${opt === q.answer ? '<span class="option-badge-tag correct">Correct</span>' : ""}
+              </div>
+            `).join("")}
+          </div>`;
+        } else if (q.type === "single" || q.type === "multi") {
+          optsHTML = `<div class="options-group">
+            ${q.options.map(opt => {
+              const isAns = q.type === "multi" ? q.answer.includes(opt.key) : q.answer === opt.key;
+              return `
+                <div class="option-row locked ${isAns ? "correct-highlight" : ""}">
+                  <span class="option-text">${opt.key}. ${escapeHTML(opt.text)}</span>
+                  ${isAns ? '<span class="option-badge-tag correct">Correct</span>' : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>`;
+        }
+
+        const ansDisplay = q.type === "multi"
+          ? q.answer.join(", ")
+          : (q.type === "fib" ? q.displayAnswer : q.answer);
+
+        card.innerHTML = `
+          <div class="q-card-header">
+            <span class="q-number-label">Question ${idx + 1} of ${QUESTION_BANK.length}</span>
+            <span class="q-type-pill">${getBadgeTitle(q.type)}</span>
+          </div>
+          <div class="q-prompt">${escapeHTML(q.prompt)}</div>
+          ${optsHTML}
+          <div>
+            <span class="direct-answer-pill">Answer: ${escapeHTML(ansDisplay)}</span>
+          </div>
+          <div class="study-note-box">
+            <strong>Explanation:</strong> ${escapeHTML(q.note)}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       MODAL & UTILITY HELPERS
+       ========================================================================== */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeJS(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const bar = document.getElementById("toast-bar");
+      bar.textContent = message;
+      bar.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => bar.classList.remove("show"), 2600);
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>

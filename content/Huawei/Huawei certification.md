@@ -1,1 +1,2 @@
-- [[HCIA-Security]]
+- [[HCIA_Security]]
+- [[HCIA_AI]]

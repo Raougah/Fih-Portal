@@ -1,0 +1,2 @@
+- [[HCIA-AI V4.0 Training Material.pdf|Cours]]
+- [[hcia_ai_v4_0_mock_exam.html|Mock Exam]]
