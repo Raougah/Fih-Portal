@@ -5,3 +5,5 @@
 - [[AI_RAV_TP2_VLSM_SOL|TP2 VLSM SOL]]
 - [[AI_RAV_TP3_ROUTAGE.pdf|TP3 Routage static]]
 - [[AI_RAV_TP_4.pdf|TP4 Routage Dynamic]]
+- [[AI_RAV_TP_5.pdf|TP5 VLAN]]
+- [[AI_RAV_TP_5_SOL|TP5 VLAN SOL]]

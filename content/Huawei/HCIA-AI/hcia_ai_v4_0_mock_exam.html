@@ -1416,8 +1416,8 @@
           { key: "C", text: "Data standardization aims to reduce noise data and improve model accuracy by standardizing data." },
           { key: "D", text: "Machine learning tasks generate results in the form of model outputs. Therefore, model training is more important than data preprocessing." }
         ],
-        answer: ["A", "B"],
-        note: "Standardization rescales feature distributions rather than removing noise, and data preprocessing is just as critical as training."
+        answer: ["A", "B", "C"],
+        note: "Data cleansing, dimension reduction, and standardization are all key preprocessing steps (A, B, C), whereas data preprocessing is equally critical as model training (D is false)."
       },
       {
         origNum: 47,
@@ -1520,8 +1520,8 @@
           { key: "C", text: "Prompt tuning" },
           { key: "D", text: "LoRA" }
         ],
-        answer: ["B", "C", "D"],
-        note: "Prefix tuning (prepends continuous vectors to keys/values), Prompt tuning (prepends trainable soft tokens to input embeddings), and LoRA (adds parallel low-rank matrices that merge with weights at inference) preserve the Transformer block structure, whereas Adapter tuning inserts new bottleneck layers inside each block."
+        answer: ["B", "C"],
+        note: "Prefix tuning and Prompt tuning only prepend tunable vectors/embeddings to the attention keys/values or input sequence without altering the Transformer block layers."
       },
       {
         origNum: 55,
@@ -1533,8 +1533,8 @@
           { key: "C", text: "Providing reference for enterprises to select models" },
           { key: "D", text: "Aligning large models with human values" }
         ],
-        answer: ["B", "C", "D"],
-        note: "Model evaluation measures capabilities, guides enterprise model selection, and verifies alignment with human values."
+        answer: ["B", "C"],
+        note: "Model evaluation systematically measures the capabilities of large models (B) and provides benchmarks for enterprises to select suitable models (C)."
       },
 
       // ==================== FILL IN THE BLANK (5 Questions: 56–60) ====================
