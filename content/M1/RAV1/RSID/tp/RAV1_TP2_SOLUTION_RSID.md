@@ -30,6 +30,7 @@
 | Flags : Bit QR (Query/Response) | ![[Pasted image 20261028185209.png]]           | ![[Pasted image 20261028185555.png]]           |
 | Nom de Domaine & Type demandé   | ![[Pasted image 20261028185335.png]]           |                                                |
 | Adresse IP retournée & TTL      |                                                | ![[Pasted image 20261028185700.png]]           |
+|                                 |                                                |                                                |
 - le port 53, on utilise UDP car il est plus rapide
 - le premier bit
 - Transaction ID
