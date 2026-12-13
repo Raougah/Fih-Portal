@@ -1,1 +1,3 @@
 - [[RCR_COURS_ontologies.pdf|Cours ontologies]]
+- [[RCR_Apprentissage-et-Représentation-Neuro-symbolic-AI.pdf]]
+- [[RCR_Chapitre_4_5.pdf]]
