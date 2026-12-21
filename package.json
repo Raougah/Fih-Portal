@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.8.0",
-    "@floating-ui/dom": "^1.7.4",
+    "@floating-ui/dom": "^1.8.1",
     "@myriaddreamin/rehype-typst": "^0.7.0",
     "@napi-rs/simple-git": "1.1.0",
     "@quartz-community/alias-redirects": "^1.0.7",
@@ -97,10 +97,10 @@
     "globby": "^16.1.0",
     "hast-util-from-html": "^2.0.0",
     "hast-util-to-jsx-runtime": "^2.3.6",
-    "isomorphic-git": "^1.36.3",
+    "isomorphic-git": "^1.45.14",
     "lightningcss": "^1.31.1",
     "micromorph": "^0.4.5",
-    "minimatch": "^10.1.1",
+    "minimatch": "^11.0.18",
     "preact": "^10.28.2",
     "preact-render-to-string": "^6.6.5",
     "pretty-bytes": "^7.1.0",
@@ -117,7 +117,7 @@
     "version": "^0.1.2",
     "vfile": "^6.0.3",
     "workerpool": "^10.0.1",
-    "ws": "^8.19.0",
+    "ws": "^8.23.3",
     "yaml": "^2.8.2",
     "yargs": "^18.0.0"
   },
@@ -131,7 +131,7 @@
     "@types/ws": "^8.18.1",
     "@types/yargs": "^17.0.35",
     "esbuild": "^0.28.2",
-    "prettier": "^3.8.1",
+    "prettier": "^3.10.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"
   }
