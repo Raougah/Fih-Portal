@@ -39,3 +39,4 @@ Examen semestriel en présentiel 60%, Évaluation continue (CC) 40%
 - [[AND_TD|TD]]
 - [[AND_resume_RSD]]
 - [[AND_resume_AI]]
+- [[AND_TESTS|Tests]]

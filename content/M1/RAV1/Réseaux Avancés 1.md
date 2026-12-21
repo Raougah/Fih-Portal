@@ -73,5 +73,6 @@ Examen 60%, Contrôle Continu 40%
 - [[RAV1_TP_RSID|TP RSD]]
 - [[AI_RAV_COURS|Cours AI]]
 - [[AI_RAV_TP|TP AI]]
+- [[AI_RAV_TEST| AI Tests]]
 - [[RAV1_PROJET_RSID.pdf|Projet RSID]]
 - [[BOOK_computer-networking-a-top-down-approach-8th-edition.pdf|reference]]
