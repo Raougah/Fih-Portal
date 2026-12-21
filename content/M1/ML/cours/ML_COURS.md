@@ -3,6 +3,6 @@
 - [[ML_COURS_3.pdf|COURS 3]]
 - [[ML_COURS_4.pdf|COURS 4]]
 - [[ML_COURS_5.pdf|COURS 5]]
-
-## ML subfields
-[[The family tree of Machine Learning is generally structured]]
+- [[ML_COURS_6.pdf|COURS 6]]
+- [[ML_COURS_7.pdf|COURS 7]]
+- [[ML_COURS_8.pdf|COURS 8]]
