@@ -14,9 +14,9 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Cinzel
-      body: EB Garamond
-      code: JetBrains Mono
+      header: Schibsted Grotesk
+      body: Source Sans Pro
+      code: IBM Plex Mono
     colors:
       lightMode:
         light: "#faf8f8"
@@ -112,7 +112,7 @@ plugins:
   - source: "@quartz-themes/core"
     enabled: true
     options:
-      theme: "christmas"
+      theme: "vesper-golden"
       mode: both
   - source: "@quartz-community/remove-draft"
     enabled: true
