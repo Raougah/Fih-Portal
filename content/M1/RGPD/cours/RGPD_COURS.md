@@ -5,3 +5,4 @@
 - [[RGPD_COURS4.pdf|Cours 4]]
 - [[RGPD_COURS5.pdf|Cours 5]]
 - [[RGPD_COURS6.pdf|Cours 6]]
+- [[RGPD_COURS7.pdf|Cours 7]]
