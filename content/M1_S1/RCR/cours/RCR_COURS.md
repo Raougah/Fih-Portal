@@ -2,5 +2,5 @@
 - [[RCR_COURS_1.pdf|Cours 1]]
 - [[RCR_COURS_2.pdf|Cours 2]]
 - [[RCR_COURS_2_suite.pdf|Cours 2 suite]]
-- [[RCR_COURS_3_4.pdf|Cours 3 et 4]]
+- [[RCR_Cours_3_4.pdf|Cours 3 et 4]]
 - [[RCR_COURS_4_suite_5.pdf|Cours 4 suite et 5]]

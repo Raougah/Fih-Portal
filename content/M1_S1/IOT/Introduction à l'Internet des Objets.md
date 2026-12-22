@@ -26,5 +26,7 @@
 ### Mode d'évaluation
 
 Examen 100%
+### Dirassa
 
-[[BOOK_Internet_of_Things_From_Hype_to_Reality.pdf|reference]]
+- [[IOT_COURS|Cours]]
+- [[BOOK_Internet_of_Things_From_Hype_to_Reality.pdf|reference]]
