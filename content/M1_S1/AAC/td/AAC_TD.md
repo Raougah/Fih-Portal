@@ -10,3 +10,6 @@
 - [[AAC_TD4_SOL.pdf|TD4 SOL]]
 - [[AAC_TD5.pdf|TD5]]
 - [[AAC_TD6.pdf|TD6]]
+- [[AAC_TD7.pdf|TD7]]
+- [[AAC_TD8.pdf|TD8]]
+- [[AAC_TD9.pdf|TD9]]
