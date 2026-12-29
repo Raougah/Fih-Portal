@@ -3,7 +3,7 @@
 > **Coefficient :** 3 
 > **Crédit :** 4
 
-### Contenu de la matière
+### Contenu de la matière (RSID)
 
 1. **Paradigmes de communication et protocoles applicatifs**
     - Modèles de communication : Client/Serveur, Pair à pair (Peer-to-Peer), Publication/Abonnement (Publish/Subscribe)
@@ -16,8 +16,7 @@
     - Rappel sur le protocole IPv4 (structure, masques de sous-réseaux, adressage privé/public)
     - Routage dans les réseaux IP : protocoles à vecteur de distance (RIP), protocoles à état de lien (OSPF), routage inter-domaines (BGP), routage multicast (PIM)
 
-## Li s7ab AI
-## Contenu de la matière
+## Contenu de la matière (AI)
 
 1. **Adressage et sous-réseaux**
     - Adressage MAC/IP (Protocole ARP)
@@ -66,13 +65,15 @@
 Examen 60%, Contrôle Continu 40%
 
 --- 
-### Dirassa
+### Dirassa (RSID)
 
 - [[RAV1_COURS_RSID|Cours RSD]]
 - [[RAV1_TD_RSID|TD RSD]]
 - [[RAV1_TP_RSID|TP RSD]]
+- [[RAV1_PROJET_RSID.pdf|Projet RSID]]
+- [[BOOK_computer-networking-a-top-down-approach-8th-edition.pdf|reference]]
+### Dirassa (AI)
+
 - [[AI_RAV_COURS|Cours AI]]
 - [[AI_RAV_TP|TP AI]]
 - [[AI_RAV_TEST| AI Tests]]
-- [[RAV1_PROJET_RSID.pdf|Projet RSID]]
-- [[BOOK_computer-networking-a-top-down-approach-8th-edition.pdf|reference]]
