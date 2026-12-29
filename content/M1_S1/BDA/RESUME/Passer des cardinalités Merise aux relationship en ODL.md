@@ -1,4 +1,4 @@
-## 2. Les trois grandes situations
+## Les trois grandes situations
 
 ### Cas 1 : One-to-One (1:1)
 *Un à un*
@@ -73,7 +73,7 @@ class Module {
 > [!question]- Pourquoi `set` des deux côtés ?
 > Parce que chaque étudiant peut avoir *plusieurs* modules, et chaque module peut avoir *plusieurs* étudiants.
 
-## 3. Comment traduire chaque cardinalité en ODL ?
+## Comment traduire chaque cardinalité en ODL ?
 
 Voici la règle à mémoriser :
 
