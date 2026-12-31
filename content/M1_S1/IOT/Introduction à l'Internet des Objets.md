@@ -28,5 +28,5 @@
 Examen 100%
 ### Dirassa
 
-- [[IOT_COURS|Cours]]
+- [[IOT_COURS1.pdf|Cours]]
 - [[BOOK_Internet_of_Things_From_Hype_to_Reality.pdf|reference]]
