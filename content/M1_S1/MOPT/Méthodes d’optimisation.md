@@ -53,5 +53,4 @@ Examen semestriel en présentiel 60%, Évaluation continue (CC) 40%
 ### Dirassa
 
 - [[MO_COURS|Cours]]
-- [[mopt_complete_revision|revision]]
 - [[MO_TD|TD]]

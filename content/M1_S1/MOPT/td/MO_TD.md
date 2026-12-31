@@ -7,3 +7,5 @@
 
 - [[MOPT_TD_1_SOL.pdf|TD1 SOL]]
 - [[MOPT_TD_2_SOL.pdf|TD2 SOL]]
+- [[MOPT_TD_3_SOL.pdf|TD3 SOL]]
+- [[MOPT_TD_4_SOL.pdf|TD4 SOL]]
