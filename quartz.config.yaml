@@ -14,10 +14,10 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      title: Manufacturing Consent
+      title: IM Fell English SC
       header: IM Fell English SC
       body: EB Garamond
-      code: IBM Plex Mono
+      code: JetBrains Mono
     colors:
       lightMode:
         light: "#faf8f8"
@@ -39,6 +39,12 @@ configuration:
         tertiary: "#84a59d"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#b3aa0288"
+  fonts:
+    title: IM Fell English SC
+    header: IM Fell English SC
+    body: EB Garamond
+    code: JetBrains Mono
+    interface: EB Garamond
   links:
     markdownLinkResolution: shortest
   contentIndex:
