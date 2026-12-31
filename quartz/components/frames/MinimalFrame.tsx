@@ -10,12 +10,13 @@ import { PageFrame, PageFrameProps } from "./types"
  */
 export const MinimalFrame: PageFrame = {
   name: "minimal",
+  slots: ["footer"],
   render({ componentData, pageBody: Content, footer }: PageFrameProps) {
     return (
       <>
-        <div class="center minimal">
+        <main class="center minimal">
           <Content {...componentData} />
-        </div>
+        </main>
         {footer.map((FooterComponent) => (
           <FooterComponent {...componentData} />
         ))}
