@@ -103,5 +103,38 @@
 ### Cons
 - Mchi Alaa
 - Yconsomi bzaf
+> [!info] Comparaison : Routage statique vs Routage dynamique
+> | Critère | Routage statique | Routage dynamique |
+> | :--- | :--- | :--- |
+> | **Configuration** | Manuelle | Automatique après configuration du protocole |
+> | **Adaptation aux pannes** | Manuelle, sauf route de secours | Automatique selon le protocole |
+> | **Ressources** | Faibles | Plus importantes |
+> | **Complexité** | Faible | Plus élevée |
+> | **Utilisation** | Petits réseaux | Réseaux moyens et grands |
+## Autonmous Systems (AS)
+- Les routeurs yetlemo en groupes assemhom AS yesta3mlo protocole IP ou gere par organisation wa7da
+- les AS yesta3mlo meme protocole de routage
+- Kol AS 3andah numero ASN
+- IANA tweza3 had ASN 3la des registres regionaux ou homa ywez3o ASN 3la el peasants
+### Routage Intra-AS et Routage Inter-AS
+- Nafs AS = RIP,OSPF
+- mchi Nafs AS = BGP
+## Distance Administrative
+- Numero ykhali routeur Cisco yjugi ida ma3loma fiable wela la
+- kol ma 9lil kol ma khir
+> [!info] Valeurs de distance administrative par défaut (Cisco)
+> | Source de la route | Distance administrative |
+> | :--- | :--- |
+> | Réseau directement connecté | 0 |
+> | Route statique | 1 |
+> | EIGRP interne | 90 |
+> | OSPF | 110 |
+> | RIP | 120 |
+> | EIGRP externe | 170 |
+> | Route inconnue | 255 |
+
+
+# Chabiba 3jezt nkemel Ida Kayen Li Baghi ykemel this bs mar7ba sinon rani 7abes f page 43
+
 # Fichiers Utiles
  - [[RAV1_ROUTAGE_RSID.pdf|Cours]]
