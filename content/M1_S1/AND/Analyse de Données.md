@@ -34,7 +34,8 @@ Examen semestriel en présentiel 60%, Évaluation continue (CC) 40%
 
 ### Dirassa
 
-- [[AND_COURS|Cours]]
+- [[AND_COURS_OLD|Cours OLD]]
+- [[AND_COURS_NEW|Cours NEW]]
 - [[AND_TP|TP]]
 - [[AND_TD|TD]]
 - [[AND_resume_RSD]]
