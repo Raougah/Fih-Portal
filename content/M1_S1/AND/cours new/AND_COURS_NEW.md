@@ -1,0 +1,7 @@
+- [[AND_cours_1.pdf|cours1]] - Introduction Analyse Donnees
+- [[AND_cours_2.pdf|cours2]] - Introduction Analyse Donnees Partie 2
+- [[AND_cours_3.pdf|cours3]] - Analyse en Composantes Principales
+- [[AND_cours_4.pdf|cours4]] - Méthodes de Classification Partie 1
+- [[AND_cours_5.pdf|cours5]] - Méthodes de Classification Partie 2
+- [[AND_cours_6.pdf|cours6]] - La Régression Linéaire
+- [[AND_cours_7.pdf|cours7]] - Séries Chronologiques
